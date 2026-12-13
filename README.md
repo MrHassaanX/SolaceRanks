@@ -2,251 +2,96 @@
 
 # SolaceRanks
 
-### Advancement-powered rank progression for Minecraft servers.
+**Advancement-based ranks for Minecraft Paper servers.**
 
-Track completed advancements and synchronize player ranks with LuckPerms. Originally built for SolaceMC, SolaceRanks is evolving into a public project.
+Players earn ranks by completing advancements. SolaceRanks counts their progress and updates their LuckPerms group automatically.
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-2f6f9f)](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0)
-[![Java](https://img.shields.io/badge/Java-21-e76f00)](https://github.com/MrHassaanX/SolaceRanks/blob/main/build.gradle)
-[![Paper](https://img.shields.io/badge/Paper-1.21.8-26804a)](https://github.com/MrHassaanX/SolaceRanks/blob/main/build.gradle)
-[![License](https://img.shields.io/badge/license-GPL--3.0--only-555)](LICENSE)
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-28694F)](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0)
+[![Java 21](https://img.shields.io/badge/Java-21-D97706)](build.gradle)
+[![Paper API 1.21.8](https://img.shields.io/badge/Paper_API-1.21.8-2563EB)](build.gradle)
+[![GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-4B5563)](LICENSE)
+
+[**Download v1.0.0**](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0) · [Quick start](#quick-start) · [Rank progression](#rank-progression) · [Commands](#commands-and-permissions) · [Configuration](#configuration)
 
 </div>
 
----
-
 > [!NOTE]
-> **Stable branch:** `main` contains the documented v1 codebase. Active v2 work is on [`develop`](https://github.com/MrHassaanX/SolaceRanks/tree/develop). The original v1.0.0 source and binary are preserved by the [`v1.0.0` release](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0).
+> This README covers **v1.0.0**, the original SolaceMC release on `main`. The original source is also preserved on [`legacy/1.x`](https://github.com/MrHassaanX/SolaceRanks/tree/legacy/1.x). Work on v2 takes place on [`develop`](https://github.com/MrHassaanX/SolaceRanks/tree/develop).
 
-## 🎯 About
+## Quick start
 
-SolaceRanks was originally developed specifically for the SolaceMC Minecraft server. Version 1.0.0 represents the original SolaceMC implementation and has been preserved before the project evolves into a more universal public plugin in future versions.
+1. Start Paper with **LuckPerms** installed so its commands are available.
+2. Create a LuckPerms group for each rank ID you plan to use. The default IDs are listed [below](#rank-progression). For example, run `/lp creategroup newbie` if that group is missing.
+3. Stop Paper, download [`SolaceRanks-1.0.0.jar`](https://github.com/MrHassaanX/SolaceRanks/releases/download/v1.0.0/SolaceRanks-1.0.0.jar) and place it in `plugins/`. Start Paper again. The [release](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0) includes [SHA256 checksums](https://github.com/MrHassaanX/SolaceRanks/releases/download/v1.0.0/SHA256SUMS.txt) and source archives.
+4. To customize progression, edit [`config.yml`](src/main/resources/config.yml) and run `/rank reload` to apply the configuration and sync online players.
+5. Join the server and run `/rank` to check your advancement count and current rank.
 
-The original v1 release remains preserved through Git history, a release tag, a legacy branch, and a GitHub Release.
+### Compatibility
 
-## 📦 Download
-
-Download the original build from the [v1.0.0 GitHub Release](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0). The release includes the JAR, `SHA256SUMS.txt` for verification, and GitHub-generated source archives.
-
-```text
-SolaceRanks-1.0.0.jar
-```
-
-## 🧩 Requirements
-
-| Requirement | Detail |
+| Component | v1.0.0 details |
 | --- | --- |
-| Java | 21 |
-| Paper | Developed against 1.21.8; see [compatibility](#%EF%B8%8F-compatibility). |
-| LuckPerms | Required. Floodgate is optional. |
+| **Java** | Built with Java 21. Use the Java runtime required by your Paper version. |
+| **Paper** | Built against Paper **1.21.8** and reported working on **26.2**. Paper **26.3** and other versions remain unverified. |
+| **LuckPerms** | Required for rank synchronization. |
+| **Floodgate** | Optional. Detects Bedrock players when installed. |
 
-## ✨ Features
+## Rank progression
 
-- Advancement-based rank progression
-- Counts completed advancements
-- Ignores recipe advancements
-- LuckPerms API integration
-- Automatic rank synchronization
-- Rank updates when players join
-- Rank updates when advancements are completed
-- Java Edition support
-- Optional Floodgate detection
-- Bedrock player support
-- `br_` fallback detection when Floodgate is unavailable
-- UUID-based player storage
-- Persistent player database
-- Rank promotion broadcasts
-- Configurable promotion titles
-- Configurable promotion sounds
-- Rank leaderboard
-- Offline-player lookup where supported by stored data and advancement files
-- Administrative synchronization and recalculation tools
-- Configurable messages
-- Permission-based administrative commands
+SolaceRanks counts completed advancements, excluding recipes. When a player joins or earns an advancement, the plugin picks the highest threshold they meet and assigns that rank's LuckPerms group as their primary group. Synchronization replaces membership in the other configured rank groups.
 
-## 🧱 Compatibility
+The original SolaceMC defaults award a new rank every 10 advancements through Archon.
 
-SolaceRanks v1.0.0 was originally developed against:
+| Completed advancements | Rank | Default LuckPerms group ID |
+| ---: | --- | --- |
+| 0–9 | Newbie | `newbie` |
+| 10–19 | Wanderer | `wanderer` |
+| 20–29 | Explorer | `explorer` |
+| 30–39 | Guardian | `guardian` |
+| 40–49 | Luminary | `luminary` |
+| 50–59 | Eclipse | `eclipse` |
+| 60–69 | Celestial | `celestial` |
+| 70–79 | Eternal | `eternal` |
+| 80–89 | Divine | `divine` |
+| 90–99 | Ascendant | `ascendant` |
+| 100+ | Archon | `archon` |
 
-- Paper `1.21.8`
-- Java `21`
+## Commands and permissions
 
-It was also successfully used on:
+| Command | What it does | Permission |
+| --- | --- | --- |
+| `/rank` | Show your rank, advancement count, and next rank. | `solaceranks.rank` |
+| `/rank top` | Show the 10 stored players with the most completed advancements. | No separate permission |
+| `/rank help` | Show command help and list admin actions for authorized users. | No separate permission |
+| `/playerrank <player>` | Look up a stored player's rank, progress, and remaining advancements to the next rank. | `solaceranks.playerrank` |
+| `/rank reload` | Reload the configuration and quietly sync online players. | `solaceranks.admin` |
+| `/rank sync <player>` | Recalculate and synchronize one online or stored player's rank. | `solaceranks.admin` |
+| `/rank recalculate` | Recalculate ranks for all stored players using the current thresholds. | `solaceranks.admin` |
+| `/rank info <player>` | Show a player's detailed stored rank data. | `solaceranks.admin` |
 
-- Minecraft/Paper `26.2`
+`solaceranks.rank` and `solaceranks.playerrank` are granted to players by default. `solaceranks.admin` defaults to server operators. See [`plugin.yml`](src/main/resources/plugin.yml) for the permission declarations.
 
-Minecraft/Paper `26.3` and other versions have not yet been formally tested.
+## Configuration
 
-SolaceRanks may work on additional versions where the Bukkit/Paper APIs it uses remain compatible, but only tested versions are listed as confirmed.
-
-LuckPerms is a required plugin dependency. Floodgate is optional and is detected when installed.
-
-## 🚀 Installation
-
-1. Download `SolaceRanks-1.0.0.jar` from the [v1.0.0 GitHub Release](https://github.com/MrHassaanX/SolaceRanks/releases/tag/v1.0.0).
-2. Install LuckPerms on your server.
-3. Place `SolaceRanks-1.0.0.jar` into the server's `plugins/` directory.
-4. Start or restart the server.
-5. Configure ranks, messages, promotion broadcasts, sounds, and titles as needed.
-6. Restart the server or use the available reload command after configuration changes.
-
-## 📊 Default Rank Progression
-
-These are the original v1 SolaceMC rank thresholds.
-
-| Advancements | Rank |
+| File | Use it to |
 | --- | --- |
-| 0-9 | Newbie |
-| 10-19 | Wanderer |
-| 20-29 | Explorer |
-| 30-39 | Guardian |
-| 40-49 | Luminary |
-| 50-59 | Eclipse |
-| 60-69 | Celestial |
-| 70-79 | Eternal |
-| 80-89 | Divine |
-| 90-99 | Ascendant |
-| 100+ | Archon |
+| [`config.yml`](src/main/resources/config.yml) | Set rank IDs and thresholds, configure promotion broadcasts, titles, and sounds, and format `/playerrank` output. |
+| [`messages.yml`](src/main/resources/messages.yml) | Customize plugin messages. |
+| `players.yml` | Inspect the generated, UUID-based database for progress, rank history, edition, and join timestamps. Stop the server before editing this file. |
 
-## 🎮 Commands
+With Floodgate installed, SolaceRanks uses its API to identify Bedrock players. Without Floodgate, v1 can recognize SolaceMC's original `br_` username prefix. Both Java and Bedrock player records use UUIDs. When synchronizing an offline player, the plugin can use saved advancement files when available.
 
-| Command | Description | Permission |
-| --- | --- | --- |
-| `/rank` | Shows your current rank, advancement count, and next rank. | `solaceranks.rank` |
-| `/rank top` | Shows the top 10 stored players by completed advancements. | None beyond command access |
-| `/rank help` | Shows the command help menu. Admin-only entries are shown only to admins. | None for the command itself |
-| `/rank reload` | Reloads plugin configuration and updates online players quietly. | `solaceranks.admin` |
-| `/rank sync <player>` | Recalculates and synchronizes a stored or online player's rank. | `solaceranks.admin` |
-| `/rank recalculate` | Recalculates all stored player ranks against the current thresholds. | `solaceranks.admin` |
-| `/rank info <player>` | Shows detailed stored rank information for a player. | `solaceranks.admin` |
-| `/playerrank <player>` | Shows another stored player's rank, advancement count, next rank, and remaining advancements. | `solaceranks.playerrank` |
+## Build from source
 
-```text
-/rank
-/rank top
-/rank help
-/playerrank <player>
-/rank reload
-/rank sync <player>
-/rank recalculate
-/rank info <player>
-```
-
-## 🔐 Permissions
-
-| Permission | Default | Description |
-| --- | --- | --- |
-| `solaceranks.rank` | `true` | Allows players to use `/rank`. |
-| `solaceranks.playerrank` | `true` | Allows players to use `/playerrank <player>`. |
-| `solaceranks.admin` | `op` | Allows administrative commands. |
-
-Administrative commands requiring `solaceranks.admin`:
-
-- `/rank reload`
-- `/rank sync <player>`
-- `/rank recalculate`
-- `/rank info <player>`
-
-Server owners can grant these permissions through LuckPerms.
-
-```text
-solaceranks.rank
-solaceranks.playerrank
-solaceranks.admin
-```
-
-## ⚙️ Configuration
-
-SolaceRanks v1 uses the following files:
-
-- `config.yml` - rank thresholds, promotion broadcast toggle, promotion title settings, promotion sound settings, and `/playerrank` display formatting.
-- `messages.yml` - configurable plugin messages.
-- `players.yml` - runtime database generated automatically by the plugin.
-
-`players.yml` stores player progression information using UUIDs as the primary identifier, including:
-
-- UUID
-- Username
-- Java or Bedrock status
-- Current rank
-- Previous rank
-- Advancement count
-- First join
-- Last seen
-
-Do not manually edit `players.yml` while the server is running.
-
-```yaml
-broadcast-rankup: true
-sound:
-  enabled: true
-  type: ENTITY_PLAYER_LEVELUP
-title:
-  enabled: true
-  title: "&6Rank Up!"
-  subtitle: "&fYou are now %rank%"
-```
-
-## 🌐 Bedrock / Geyser / Floodgate
-
-Floodgate is optional. When Floodgate is installed, SolaceRanks uses the Floodgate API to detect Bedrock players.
-
-When Floodgate is unavailable, the v1 implementation can fall back to the original `br_` username convention. Player data is still stored by UUID, not by username, so Java and Bedrock players can both be tracked safely in the persistent database.
-
-## Version History
-
-### v1.0.0
-
-Original SolaceMC release.
-
-This version represents the original server-specific implementation before the future universal redesign.
-
-### Future
-
-SolaceRanks is planned to evolve into a more flexible public plugin in future releases. Future features and compatibility targets will be documented when they are implemented.
-
-## 🛠️ Building From Source
-
-SolaceRanks v1 requires Java 21.
-
-Windows:
-
-```powershell
-.\gradlew.bat clean build
-```
-
-Linux/macOS:
+Use JDK 21 and run the Gradle wrapper from the repository root.
 
 ```bash
 ./gradlew clean build
 ```
 
-Build outputs are written to:
+On Windows, run `.\gradlew.bat clean build`. The JAR is written to `build/libs/`.
 
-```text
-build/libs/
-```
+## License and credits
 
-## 🕰️ Project History
+Created by **Mohammed Hassaan** ([@MrHassaanX](https://github.com/MrHassaanX)) for **SolaceMC**. Copyright © 2026 Mohammed Hassaan.
 
-The original SolaceRanks implementation is intentionally preserved through:
-
-- Git tag `v1.0.0`
-- Branch `legacy/1.x`
-- GitHub Release `v1.0.0`
-
-This preservation keeps the first SolaceMC-specific implementation available before later public/universal development begins.
-
-## 📜 License
-
-Copyright (C) 2026 Mohammed Hassaan
-
-SolaceRanks is licensed under the GNU General Public License v3.0 only (`GPL-3.0-only`).
-
-You may use, study, modify, and redistribute this software under the terms of the GPL v3. Distributed modified versions must comply with the GPL's source-code and licensing requirements.
-
-## ❤️ Credits
-
-Created by Mohammed Hassaan / MrHassaanX.
-
-Originally built for SolaceMC.
+Licensed under the [GNU General Public License v3.0 only](LICENSE) (`GPL-3.0-only`).
